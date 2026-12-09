@@ -10,7 +10,7 @@ export default function useFadeInOnScroll() {
     // crawlers, social bots, no-JS, and full-page screenshots).
     document.documentElement.classList.add('js-ready');
 
-    const elements = Array.from(document.querySelectorAll('.fade-in'));
+    const elements = Array.from(document.querySelectorAll('.fade-in, .reveal'));
 
     // If IntersectionObserver isn't supported, reveal everything immediately.
     if (typeof IntersectionObserver === 'undefined') {
