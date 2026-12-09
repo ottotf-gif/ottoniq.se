@@ -33,16 +33,16 @@ export default function PrivacyPolicy() {
           <div>
             <h2 className="text-xl font-semibold text-text mb-3">Vilka uppgifter samlas in</h2>
             <p>
-              Via kontaktformuläret på hemsidan samlas in: namn, telefonnummer eller e-postadress, och meddelande.
-              Uppgifterna lämnas frivilligt av dig när du skickar ett meddelande.
+              Hemsidan har inget kontaktformulär. Om du använder hemsideskollen sparas adressen till
+              hemsidan du testar och resultatet av testet. Inga uppgifter om dig som person samlas in.
             </p>
           </div>
 
           <div>
             <h2 className="text-xl font-semibold text-text mb-3">Syfte och laglig grund</h2>
             <p>
-              Uppgifterna används endast för att besvara din förfrågan. Den lagliga grunden är
-              ditt samtycke, vilket du ger genom att skicka formuläret (artikel 6.1.a GDPR).
+              Uppgifterna används endast för att visa resultatet av hemsideskollen. Den lagliga grunden är
+              ditt samtycke, vilket du ger genom att starta testet (artikel 6.1.a GDPR).
               Uppgifterna lagras inte längre än vad som behövs, normalt högst 12 månader.
             </p>
           </div>
@@ -50,8 +50,8 @@ export default function PrivacyPolicy() {
           <div>
             <h2 className="text-xl font-semibold text-text mb-3">Lagring och vidarebefordran</h2>
             <p>
-              Dina uppgifter delas inte med tredje part. Formulärdata lagras i en säker databas
-              som drivs av Supabase (EU-baserad infrastruktur). Uppgifterna används enbart för att besvara din förfrågan.
+              Dina uppgifter delas inte med tredje part. Testresultat lagras i en säker databas
+              som drivs av Supabase (EU-baserad infrastruktur).
             </p>
           </div>
 

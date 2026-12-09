@@ -21,18 +21,20 @@ const projects: Record<string, ProjectData> = {
     slug: 'odsmalsburgaren',
     name: 'Ödsmålsburgaren',
     title: 'Ödsmålsburgaren – Smashburgare i Stenungsund | Ottoniq',
-    metaDescription: 'Hemsidan för Ödsmålsburgaren – smashburgare från en fast vagn vid Golv till Tak i Stenungsund. Designad och byggd av Ottoniq.',
-    image: '/odsmalsburgaren.png',
+    metaDescription: 'Hemsida och beställningssystem för Ödsmålsburgaren – smashburgare vid Golv till Tak i Stenungsund. Byggt av Ottoniq.',
+    image: '/odsmalsburgaren.webp',
     imageAlt: 'Skärmbild av Ödsmålsburgarens hemsida – smashburgare i Stenungsund',
     url: 'https://www.odsmalsburgaren.se',
     urlLabel: 'odsmalsburgaren.se',
     year: '2026',
     description: [
       'Ödsmålsburgaren säljer smashburgare från en fast vagn vid Golv till Tak i Stenungsund. De gör även catering och event.',
-      'Ödsmålsburgaren hade en hemsida på plats, och vi är glada att ha publicerat den nya sajten. Den berättar om Jonas, vagnen på Golv till Tak och catering och event.',
+      'Först byggde jag en ny hemsida som berättar om Jonas, vagnen på Golv till Tak och catering och event.',
+      'Sen byggde jag ett eget beställningssystem på bestall.odsmalsburgaren.se. Kunderna beställer i mobilen, köket ser ordern direkt och Jonas har en egen admin med alla ordrar.',
     ],
     what: [
       'Hemsida designad från grunden',
+      'Beställningssystem med kundvy, kök och admin',
       'Meny och information om catering',
       'Mobilvänlig och snabb',
       'Grundläggande sökmotoroptimering',
@@ -43,7 +45,7 @@ const projects: Record<string, ProjectData> = {
     name: 'Maltes Stig',
     title: 'Maltes Stig | Ottoniq',
     metaDescription: 'Hemsidan för Maltes Stig – designad och byggd av Ottoniq i Stenungsund.',
-    image: '/maltesstig.png',
+    image: '/maltesstig.webp',
     imageAlt: 'Skärmbild av Maltes Stigs hemsida',
     url: 'https://maltesstig.com',
     urlLabel: 'maltesstig.com',
@@ -107,7 +109,7 @@ export default function ProjectPage() {
         {/* Header */}
         <header className="mb-10 fade-in">
           <p className="section-label mb-3">{project.year} · Live</p>
-          <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.1] text-text tracking-tight mb-4">
+          <h1 className="text-[clamp(2rem,5vw,3.5rem)] display text-paper mb-4">
             {project.name}
           </h1>
           <a
@@ -167,7 +169,7 @@ export default function ProjectPage() {
             Vill du ha en liknande sajt? Hör av dig så pratar vi igenom vad du behöver.
           </p>
           <a href="tel:+46704223887" className="btn-accent">
-            Ring mig
+            Ring 070-422 38 87
           </a>
         </div>
       </div>

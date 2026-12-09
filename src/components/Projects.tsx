@@ -1,99 +1,152 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import ScaleIn from './ScaleIn';
+import CallButton from './CallButton';
 
-const projects = [
-  {
-    slug: 'odsmalsburgaren',
-    name: 'Ödsmålsburgaren',
-    image: '/odsmalsburgaren.png',
-    imageAlt: 'Skärmbild av Ödsmålsburgarens hemsida',
-    width: 1123,
-    height: 798,
-    teaser: 'Ödsmålsburgaren hade en hemsida på plats, och vi är glada att ha publicerat den nya sajten. Läs mer om projektet och besök hemsidan.',
-    url: 'https://www.odsmalsburgaren.se',
-    urlLabel: 'odsmalsburgaren.se',
-    year: '2026',
-  },
-  {
-    slug: 'maltes-stig',
-    name: 'Maltes Stig',
-    image: '/maltesstig.png',
-    imageAlt: 'Skärmbild av Maltes Stigs hemsida',
-    width: 1130,
-    height: 695,
-    teaser: 'Maltes Stig har nu en tydlig hemsida som berättar historien bakom stigen och gör det lättare för besökare att hitta information. Läs mer om projektet.',
-    url: 'https://maltesstig.com',
-    urlLabel: 'maltesstig.com',
-    year: '2026',
-  },
-];
+function SceneLabel({ n, name, meta }: { n: string; name: string; meta: string }) {
+  return (
+    <div className="reveal flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
+      <span className="label !text-paper">{n} —</span>
+      <span className="label !text-paper">{name}</span>
+      <span className="label">{meta}</span>
+      <span className="inline-flex items-center gap-2 label !text-lime">
+        <span className="live-dot" aria-hidden="true" /> Live
+      </span>
+    </div>
+  );
+}
+
+function Shot({ src, alt, href, width, height }: { src: string; alt: string; href: string; width: number; height: number }) {
+  return (
+    <ScaleIn>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block vignette overflow-hidden rounded-[6px] border border-line bg-ink-2"
+        aria-label={`${alt} (öppnas i ny flik)`}
+      >
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading="lazy"
+          className="w-full h-auto block transition-transform duration-[1.4s] ease-film group-hover:scale-[1.02]"
+        />
+      </a>
+    </ScaleIn>
+  );
+}
+
+function PhoneFrame() {
+  return (
+    <div className="relative mx-auto w-[300px] h-[620px] rounded-[44px] border border-line bg-black p-3 shadow-[0_40px_120px_-30px_rgba(198,244,50,0.18)]">
+      <div className="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-6 rounded-full bg-black z-10" aria-hidden="true" />
+      <iframe
+        src="https://bestall.odsmalsburgaren.se"
+        title="Ödsmålsburgarens beställningssystem, live"
+        loading="lazy"
+        className="w-full h-full rounded-[34px] bg-ink-2"
+      />
+    </div>
+  );
+}
 
 export default function Projects() {
   return (
-    <section id="projekt" className="relative py-20 sm:py-28 bg-bg-elev">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-        <h2 className="text-[clamp(1.75rem,4vw,2.5rem)] font-bold leading-tight text-text tracking-tight mb-12 sm:mb-16 fade-in">
-          Projekt
-        </h2>
-
-        <div className="space-y-16 sm:space-y-20">
-          {projects.map((p, i) => (
-            <article key={p.slug} className="fade-in">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-                {/* Image */}
-                <div className={`${i % 2 === 1 ? 'lg:order-last' : ''}`}>
-                  <Link
-                    to={`/projekt/${p.slug}`}
-                    className="block overflow-hidden bg-bg-card border border-border-subtle group"
-                    aria-label={`Läs mer om projektet ${p.name}`}
-                  >
-                    <img
-                      src={p.image}
-                      alt={p.imageAlt}
-                      className="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.02]"
-                      width={p.width}
-                      height={p.height}
-                      loading="lazy"
-                    />
-                  </Link>
-                </div>
-
-                {/* Info */}
-                <div className="flex flex-col justify-center gap-5">
-                  <div>
-                    <p className="section-label mb-2">{p.year} · Live</p>
-                    <h3 className="text-[clamp(1.5rem,3vw,2rem)] font-bold text-text leading-tight tracking-tight">
-                      {p.name}
-                    </h3>
-                  </div>
-                  <p className="text-[17px] sm:text-[18px] text-text-muted leading-[1.65]">
-                    {p.teaser}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <Link
-                      to={`/projekt/${p.slug}`}
-                      className="inline-flex items-center gap-2 text-[15px] text-text hover:text-accent transition-colors group"
-                      aria-label={`Läs mer om ${p.name}`}
-                    >
-                      <span className="link-underline">Läs mer</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                    </Link>
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[15px] text-text-muted hover:text-text transition-colors"
-                      aria-label={`Besök ${p.name}s webbplats (öppnas i ny flik)`}
-                    >
-                      <span className="link-underline">{p.urlLabel}</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
+    <section id="projekt" aria-label="Projekt">
+      {/* ---------- Scen 01 ---------- */}
+      <article id="scen-01" className="pt-24 sm:pt-36 pb-10">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-10">
+          <SceneLabel n="01" name="Ödsmålsburgaren" meta="Stenungsund · 2026" />
+          <h2 className="reveal display text-paper text-[clamp(2.5rem,7vw,6rem)] max-w-4xl">
+            En burgarvagn som tar <em className="italic">beställningar</em> i mobilen.
+          </h2>
+          <p className="reveal mt-8 max-w-xl text-mute">
+            Jonas säljer smashburgare från en vagn vid Golv till Tak. Först byggde jag en ny
+            hemsida. Sen ett eget beställningssystem — kunderna beställer i mobilen, köket ser
+            ordern direkt och Jonas styr allt från sin egen admin.
+          </p>
         </div>
-      </div>
+
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 mt-14 sm:mt-20">
+          <Shot
+            src="/odsmalsburgaren.webp"
+            alt="Ödsmålsburgarens hemsida"
+            href="https://www.odsmalsburgaren.se"
+            width={1123}
+            height={798}
+          />
+        </div>
+
+        {/* Beställningssystemet */}
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-10 mt-24 sm:mt-36 grid gap-14 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="reveal">
+            <p className="label mb-5">bestall.odsmalsburgaren.se</p>
+            <h3 className="display text-paper text-[clamp(2rem,5vw,4rem)]">
+              Beställ. Hämta. <em className="italic">Klart.</em>
+            </h3>
+            <ul className="mt-10 space-y-5 max-w-md">
+              {[
+                ['Kunden', 'beställer i mobilen och hämtar vid vagnen.'],
+                ['Köket', 'ser beställningen direkt.'],
+                ['Jonas', 'har en egen admin med alla ordrar.'],
+              ].map(([who, what]) => (
+                <li key={who} className="flex gap-4 border-t border-line pt-5">
+                  <span className="text-paper w-20 shrink-0">{who}</span>
+                  <span className="text-mute">{what}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="https://bestall.odsmalsburgaren.se"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-10 inline-flex items-center gap-2 text-paper link-draw"
+            >
+              Öppna beställningen <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <p className="mt-3 text-[13px] text-dim max-w-sm">
+              Det är det riktiga systemet — beställningar går till köket på riktigt.
+            </p>
+          </div>
+          <div className="reveal hidden lg:block">
+            <PhoneFrame />
+          </div>
+        </div>
+
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-10 mt-16 flex flex-wrap items-center gap-6">
+          <Link to="/projekt/odsmalsburgaren" className="inline-flex items-center gap-2 text-mute hover:text-paper transition-colors">
+            Läs mer om projektet <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </article>
+
+      {/* ---------- Scen 02 ---------- */}
+      <article id="scen-02" className="pt-24 sm:pt-36 pb-24 sm:pb-36">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-10">
+          <SceneLabel n="02" name="Maltes Stig" meta="Munkedal · 2026" />
+          <h2 className="reveal display text-paper text-[clamp(2.5rem,7vw,6rem)] max-w-4xl">
+            En stig med 30 000 besökare om året. Nu med en <em className="italic">hemsida</em> som berättar varför.
+          </h2>
+          <p className="reveal mt-8 max-w-xl text-mute">
+            Malte Nytorpe byggde stigen runt Rödberget etapp för etapp. Föreningen som sköter
+            den ville ha en sida som berättar historien och gör det lätt att hitta dit.
+          </p>
+        </div>
+
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 mt-14 sm:mt-20">
+          <Shot src="/maltesstig.webp" alt="Maltes Stigs hemsida" href="https://maltesstig.com" width={1130} height={695} />
+        </div>
+
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-10 mt-16 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <CallButton label="Vill du ha något liknande? Ring" />
+          <Link to="/projekt/maltes-stig" className="inline-flex items-center gap-2 text-mute hover:text-paper transition-colors">
+            Läs mer om projektet <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </article>
     </section>
   );
 }

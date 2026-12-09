@@ -9,7 +9,6 @@ import {
   Search,
   Eye,
   Gauge,
-  ArrowRight,
   Phone,
   RotateCw,
   ArrowLeft,
@@ -563,24 +562,18 @@ export default function ScanResult() {
             Vill du ha hjälp att fixa det här?
           </h2>
           <p className="text-text-muted mb-8 max-w-lg mx-auto">
-            Jag bygger och fixar hemsidor för småföretag i Bohuslän. Ring mig eller
-            skicka en förfrågan så hör jag av mig.
+            Jag bygger och fixar hemsidor för småföretag i Bohuslän. Ring mig så
+            pratar vi om vad din sida behöver.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
-              href="tel:+46700000000"
+              href="tel:+46704223887"
               className="btn-accent inline-flex items-center justify-center gap-2 px-6 py-3.5"
             >
               <Phone className="w-4 h-4" />
-              Ring mig
+              Ring 070-422 38 87
             </a>
-            <Link
-              to="/demo"
-              className="btn-ghost inline-flex items-center justify-center gap-2 px-6 py-3.5"
-            >
-              Skicka en förfrågan
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+
           </div>
         </div>
 

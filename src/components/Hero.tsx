@@ -1,58 +1,72 @@
-import { Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowDown } from 'lucide-react';
+import CallButton from './CallButton';
+
+// Besökare som klickat sig hit från någon av Ödsmålsburgarens sajter.
+function cameFromOdsmal() {
+  if (typeof window === 'undefined') return false;
+  const ref = document.referrer.toLowerCase();
+  const param = new URLSearchParams(window.location.search).get('fran');
+  return ref.includes('odsmalsburgaren') || param === 'odsmal';
+}
 
 export default function Hero() {
-  const scrollToContact = (e: React.MouseEvent) => {
-    e.preventDefault();
-    document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const [open, setOpen] = useState(false);
+  const [fromOdsmal, setFromOdsmal] = useState(false);
+
+  useEffect(() => {
+    setFromOdsmal(cameFromOdsmal());
+    const t = requestAnimationFrame(() => setOpen(true));
+    return () => cancelAnimationFrame(t);
+  }, []);
 
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] flex items-center pt-24 pb-16 bg-bg"
+      className={`letterbox relative min-h-[100svh] flex flex-col justify-end overflow-hidden ${open ? 'is-open' : ''}`}
       aria-label="Introduktion"
     >
-      <div className="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Text */}
-          <div className="fade-in">
-            <h1 className="text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[1.1] text-text tracking-tight text-balance mb-6">
-              Hemsidor för småföretag i Stenungsund och Bohuslän
-            </h1>
-            <p className="text-[17px] sm:text-[18px] text-text-muted leading-[1.65] text-pretty max-w-lg mb-8">
-              Jag heter Otto och bygger hemsidor åt lokala företag. Det kostar 3 000 kr om året, och då ingår allt: bygget, domän, hosting och ändringar när du behöver dem. Du behöver inte kunna något om hemsidor.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="tel:+46704223887"
-                className="btn-accent"
-                aria-label="Ring Otto på 070-422 38 87"
-              >
-                <Phone className="w-4 h-4" />
-                Ring mig – 070-422 38 87
-              </a>
-              <button
-                onClick={scrollToContact}
-                className="btn-ghost"
-                aria-label="Gå till kontaktformulär"
-              >
-                Skicka en förfrågan
-              </button>
-            </div>
-          </div>
+      {/* Projektorljus */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+        <div className="absolute left-1/2 -top-[30%] -translate-x-1/2 w-[140vw] h-[90vh] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(242,239,232,0.10),transparent_65%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />
+      </div>
 
-          {/* Photo */}
-          <div className="fade-in lg:order-last">
-            <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] overflow-hidden bg-bg-card max-w-sm lg:max-w-none mx-auto">
-              <img
-                src="/otto.jpeg"
-                alt="Otto, Ottoniq"
-                className="w-full h-full object-cover"
-                width="480"
-                height="600"
-                loading="eager"
-              />
-            </div>
+      <div className="relative max-w-[1280px] mx-auto w-full px-5 sm:px-10 pb-14 sm:pb-20 pt-32">
+        {fromOdsmal && (
+          <div className="title-line mb-8" style={{ transitionDelay: '0.9s' }}>
+            <p className="inline-flex items-center gap-3 text-[15px] text-paper border border-line rounded-full px-4 py-2">
+              <span className="live-dot shrink-0" aria-hidden="true" />
+              Kom du från Ödsmålsburgaren? Det är jag som har byggt den.
+            </p>
+          </div>
+        )}
+
+        <p className="label title-line mb-6" style={{ transitionDelay: '0.7s' }}>
+          Ottoniq · Stenungsund · Bohuslän
+        </p>
+
+        <h1 className="display text-paper text-[clamp(3.25rem,11vw,10rem)] leading-[0.92]">
+          <span className="title-line" style={{ transitionDelay: '0.85s' }}>Hemsidor som</span>
+          <span className="title-line" style={{ transitionDelay: '1.0s' }}>
+            får folk att <em className="italic text-lime">ringa.</em>
+          </span>
+        </h1>
+
+        <div className="mt-10 sm:mt-14 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
+          <p
+            className="title-line max-w-xl text-[17px] sm:text-[19px] leading-[1.6] text-mute"
+            style={{ transitionDelay: '1.2s' }}
+          >
+            Jag heter Otto och bygger hemsidor och beställningssystem åt företag här i
+            Stenungsund och Bohuslän. Du ser hur sidan blir innan du bestämmer dig — och
+            jag sköter den efteråt.
+          </p>
+          <div className="title-line flex flex-wrap items-center gap-5" style={{ transitionDelay: '1.35s' }}>
+            <CallButton label="Ring" />
+            <a href="#scen-01" className="inline-flex items-center gap-2 text-[15px] text-mute hover:text-paper transition-colors">
+              Se vad jag byggt <ArrowDown className="w-4 h-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>

@@ -1,28 +1,27 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import Process from './components/Process';
-import Pricing from './components/Pricing';
 import About from './components/About';
-import Contact from './components/Contact';
-import FAQ from './components/FAQ';
 import Footer from './components/Footer';
-import ChatBot from './components/ChatBot';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import ScanPage from './components/ScanPage';
 import ScanResult from './components/ScanResult';
 import ProjectPage from './components/ProjectPage';
 import NotFound from './components/NotFound';
-import DemoRequest from './components/DemoRequest';
+import LiveStrip from './components/LiveStrip';
+import Services from './components/Services';
+import Finale from './components/Finale';
+import MobileCallBar from './components/MobileCallBar';
 import useFadeInOnScroll from './hooks/useFadeInOnScroll';
 
 function Home() {
   useEffect(() => {
     document.title = 'Hemsida för småföretag i Stenungsund & Bohuslän | Ottoniq';
     const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', 'Jag bygger hemsidor åt lokala företag i Stenungsund, Tjörn, Orust och Kungälv. 3 000 kr/år – domän, hosting och ändringar ingår.');
+    if (desc) desc.setAttribute('content', 'Hemsidor och beställningssystem för företag i Stenungsund och Bohuslän. Du ser förslaget innan du bestämmer dig – jag sköter sidan efteråt. Ring Otto 070-422 38 87.');
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', 'https://ottoniq.se/');
   }, []);
@@ -30,12 +29,12 @@ function Home() {
   return (
     <main>
       <Hero />
+      <LiveStrip />
       <Projects />
-      <Pricing />
+      <Services />
       <Process />
       <About />
-      <FAQ />
-      <Contact />
+      <Finale />
     </main>
   );
 }
@@ -71,18 +70,6 @@ function ScanResultPage() {
   return <main><ScanResult /></main>;
 }
 
-function Demo() {
-  useEffect(() => {
-    document.title = 'Skicka en förfrågan | Ottoniq';
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', 'Berätta om ditt företag så hör jag av mig med ett förslag på hemsida.');
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://ottoniq.se/demo');
-  }, []);
-
-  return <main><DemoRequest /></main>;
-}
-
 function ScrollToHash() {
   const location = useLocation();
   useEffect(() => {
@@ -101,21 +88,22 @@ function ScrollToHash() {
 function AppInner() {
   useFadeInOnScroll();
   return (
-    <div className="relative bg-bg min-h-screen text-text overflow-x-hidden">
+    <div className="relative bg-ink min-h-screen text-paper overflow-x-hidden">
+      <div className="grain" aria-hidden="true" />
       <Navbar />
       <ScrollToHash />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/scan" element={<Scan />} />
         <Route path="/scan/:id" element={<ScanResultPage />} />
-        <Route path="/demo" element={<Demo />} />
+        <Route path="/demo" element={<Navigate to="/" replace />} />
         <Route path="/integritetspolicy" element={<main><PrivacyPolicy /></main>} />
         <Route path="/privacypolicy" element={<main><PrivacyPolicy /></main>} />
         <Route path="/projekt/:slug" element={<main><ProjectPage /></main>} />
         <Route path="*" element={<main><NotFound /></main>} />
       </Routes>
       <Footer />
-      <ChatBot />
+      <MobileCallBar />
     </div>
   );
 }
