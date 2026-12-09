@@ -34,7 +34,7 @@ export default function Navbar() {
     >
       <div className="max-w-[1280px] mx-auto flex items-center justify-between px-5 sm:px-10 py-4">
         <Link to="/" className="flex items-center" aria-label="Ottoniq – till startsidan">
-          <span className="display text-paper text-[26px] leading-none tracking-[-0.02em]">Ottoniq</span>
+          <img src="/logo-ljus.png" alt="Ottoniq" className="h-9 sm:h-10 w-auto" width="696" height="344" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-9" aria-label="Huvudnavigation">

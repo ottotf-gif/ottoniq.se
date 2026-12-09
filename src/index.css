@@ -156,6 +156,14 @@ html.js-ready .reveal.is-visible {
 }
 @keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
 
+/* ---------- Telefonvy: sidan scrollar sakta ---------- */
+.phone-scroll { animation: phone-scroll 22s var(--ease) infinite; }
+@keyframes phone-scroll {
+  0%, 12% { transform: translateY(0); }
+  48%, 60% { transform: translateY(calc(-100% + 100cqh)); }
+  96%, 100% { transform: translateY(0); }
+}
+
 /* ---------- Bild med vinjett ---------- */
 .vignette { position: relative; }
 .vignette::after {
@@ -220,7 +228,7 @@ html.js-ready .reveal.is-visible {
 
 /* ---------- Mindre rörelse ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .grain, .marquee, .live-dot::after { animation: none; }
+  .grain, .marquee, .live-dot::after, .phone-scroll { animation: none; }
   .letterbox::before, .letterbox::after { display: none; }
   .title-line { opacity: 1; transform: none; filter: none; transition: none; }
   html.js-ready .fade-in, html.js-ready .reveal { opacity: 1; transform: none; transition: none; }

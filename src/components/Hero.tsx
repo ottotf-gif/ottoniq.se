@@ -85,7 +85,8 @@ export default function Hero() {
             Stenungsund och Bohuslän. Du ser hur sidan blir innan du bestämmer dig — och
             jag sköter den efteråt.
           </p>
-          <div className="title-line flex flex-wrap items-center gap-5" style={{ transitionDelay: '1.35s' }}>
+          <div className="title-line" style={{ transitionDelay: '1.35s' }}>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
             <CallButton label="Ring" />
             <a
               href={origin ? greeting[origin].target : '#scen-01'}
@@ -93,6 +94,7 @@ export default function Hero() {
             >
               {origin ? greeting[origin].cta : 'Se vad jag byggt'} <ArrowDown className="w-4 h-4" aria-hidden="true" />
             </a>
+            </div>
           </div>
         </div>
       </div>

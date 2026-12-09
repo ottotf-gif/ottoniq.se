@@ -41,14 +41,18 @@ function Shot({ src, alt, href, width, height }: { src: string; alt: string; hre
 
 function PhoneFrame() {
   return (
-    <div className="relative mx-auto w-[300px] h-[620px] rounded-[44px] border border-line bg-black p-3 shadow-[0_40px_120px_-30px_rgba(198,244,50,0.18)]">
+    <div className="relative mx-auto w-[280px] sm:w-[300px] aspect-[300/620] rounded-[44px] border border-line bg-black p-3 shadow-[0_40px_120px_-30px_rgba(198,244,50,0.18)]">
       <div className="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-6 rounded-full bg-black z-10" aria-hidden="true" />
-      <iframe
-        src="https://bestall.odsmalsburgaren.se"
-        title="Ödsmålsburgarens beställningssystem, live"
-        loading="lazy"
-        className="w-full h-full rounded-[34px] bg-ink-2"
-      />
+      <div className="relative w-full h-full overflow-hidden rounded-[34px] bg-[#382522] [container-type:size]">
+        <img
+          src="/bestall-mobil.webp"
+          alt="Ödsmålsburgarens beställningssida i mobilen: välj hämta eller utkörning, filtrera allergener och beställ burgare"
+          width={600}
+          height={2010}
+          loading="lazy"
+          className="phone-scroll absolute inset-x-0 top-0 w-full h-auto"
+        />
+      </div>
     </div>
   );
 }
@@ -107,11 +111,8 @@ export default function Projects() {
             >
               Öppna beställningen <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
-            <p className="mt-3 text-[13px] text-dim max-w-sm">
-              Det är det riktiga systemet — beställningar går till köket på riktigt.
-            </p>
           </div>
-          <div className="reveal hidden lg:block">
+          <div className="reveal">
             <PhoneFrame />
           </div>
         </div>

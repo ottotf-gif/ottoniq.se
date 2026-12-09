@@ -75,7 +75,8 @@ Regel: på en skärm ska lime förekomma högst två gånger. Det är ringknappe
 
 - **Ringknapp (primär):** lime bakgrund, svart text, telefonikon, numret utskrivet. Finns i: hero, nav, efter varje scen, slutscen, fast mobilknapp.
 - **Etikett-rad:** `01 — Ödsmålsburgaren · 2026 · Live` med en liten pulserande lime-prick vid "Live".
-- **Telefonram:** för bestall-sidan. Mörk ram med rundade hörn, innehåller live-iframe på desktop; på mobil en knapp som öppnar sidan.
+- **Logga:** `public/logo-ljus.png` (ljus version av `logo.png` för mörk bakgrund — guld behålls). Originalet `logo.png` används som favicon.
+- **Telefonram:** för bestall-sidan. Mörk ram med rundade hörn och en skärmdump (`public/bestall-mobil.webp`) som scrollar sakta upp och ner. Visas på alla skärmar. Uppdatera skärmdumpen när beställningssidan ändras.
 - **Slutscen ("eftertexter"):** hela skärmen, stort serif-nummer som går att trycka på.
 
 ## 9. Sidstruktur (startsidan)

@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="border-t border-line pb-24 sm:pb-0">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-10 py-10 flex flex-col sm:flex-row gap-6 sm:items-center sm:justify-between text-[14px] text-dim">
         <div className="flex items-center gap-4">
-          <span className="display text-paper text-[22px] leading-none">Ottoniq</span>
+          <img src="/logo-ljus.png" alt="Ottoniq" className="h-8 w-auto opacity-80" width="696" height="344" loading="lazy" />
           <span>Stenungsund, Bohuslän</span>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Sidfot">
