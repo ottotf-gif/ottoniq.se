@@ -11,17 +11,17 @@ import ScanPage from './components/ScanPage';
 import ScanResult from './components/ScanResult';
 import ProjectPage from './components/ProjectPage';
 import NotFound from './components/NotFound';
-import LiveStrip from './components/LiveStrip';
+import Concepts from './components/Concepts';
 import Services from './components/Services';
+import Visibility from './components/Visibility';
 import Finale from './components/Finale';
-import MobileCallBar from './components/MobileCallBar';
 import useFadeInOnScroll from './hooks/useFadeInOnScroll';
 
 function Home() {
   useEffect(() => {
-    document.title = 'Hemsida för småföretag i Stenungsund & Bohuslän | Ottoniq';
+    document.title = 'Hemsidor som syns – hemsida, beställning & bokning | Ottoniq';
     const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', 'Hemsidor och beställningssystem för företag i Stenungsund och Bohuslän. Du ser förslaget innan du bestämmer dig – jag sköter sidan efteråt. Ring Otto 070-422 38 87.');
+    if (desc) desc.setAttribute('content', 'Hemsidor, beställning och bokning för företag i Stenungsund och Bohuslän. Enkelt för dig, stilrent för dina kunder. Ring 070-422 38 87.');
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', 'https://ottoniq.se/');
   }, []);
@@ -29,9 +29,10 @@ function Home() {
   return (
     <main>
       <Hero />
-      <LiveStrip />
       <Projects />
+      <Concepts />
       <Services />
+      <Visibility />
       <Process />
       <About />
       <Finale />
@@ -88,8 +89,7 @@ function ScrollToHash() {
 function AppInner() {
   useFadeInOnScroll();
   return (
-    <div className="relative bg-ink min-h-screen text-paper overflow-x-hidden">
-      <div className="grain" aria-hidden="true" />
+    <div className="relative bg-canvas min-h-screen text-fg">
       <Navbar />
       <ScrollToHash />
       <Routes>
@@ -103,7 +103,6 @@ function AppInner() {
         <Route path="*" element={<main><NotFound /></main>} />
       </Routes>
       <Footer />
-      <MobileCallBar />
     </div>
   );
 }

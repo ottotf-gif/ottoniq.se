@@ -3,17 +3,14 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/contact';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line pb-24 sm:pb-0">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-10 py-10 flex flex-col sm:flex-row gap-6 sm:items-center sm:justify-between text-[14px] text-dim">
-        <div className="flex items-center gap-4">
-          <img src="/logo-ljus.png" alt="Ottoniq" className="h-8 w-auto opacity-80" width="696" height="344" loading="lazy" />
-          <span>Stenungsund, Bohuslän</span>
-        </div>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Sidfot">
-          <a href={PHONE_HREF} className="text-paper hover:text-lime transition-colors">{PHONE_DISPLAY}</a>
-          <Link to="/integritetspolicy" className="hover:text-paper transition-colors">Integritetspolicy</Link>
-          <a href="/kvanta/" className="hover:text-paper transition-colors">Kvanta</a>
-          <span>© {new Date().getFullYear()} Ottoniq</span>
+    <footer className="bg-sea-2 text-white/60 text-[13px]">
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-12 py-7 sm:py-0 sm:h-[88px] flex flex-col sm:flex-row gap-5 sm:items-center sm:justify-between">
+        <img src="/logo-ljus.png" alt="Ottoniq" className="h-[26px] w-auto self-start sm:self-auto" width="696" height="344" loading="lazy" />
+        <nav className="flex flex-wrap gap-x-6 gap-y-2.5" aria-label="Sidfot">
+          <a href={PHONE_HREF} className="whitespace-nowrap hover:text-white transition-colors">{PHONE_DISPLAY}</a>
+          <Link to="/integritetspolicy" className="hover:text-white transition-colors">Integritetspolicy</Link>
+          <a href="/kvanta/" className="hover:text-white transition-colors">Kvanta</a>
+          <span className="whitespace-nowrap">© {new Date().getFullYear()} Ottoniq</span>
         </nav>
       </div>
     </footer>

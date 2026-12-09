@@ -1,36 +1,25 @@
+import { BagIcon, CalendarIcon, ScreenIcon } from './Icons';
+
 const items = [
-  {
-    n: 'I',
-    title: 'Hemsida',
-    body: 'Byggd från grunden för ditt företag. Snabb i mobilen, lätt att hitta på Google och tydlig med hur man når dig.',
-  },
-  {
-    n: 'II',
-    title: 'Beställning online',
-    body: 'Låt kunderna beställa direkt på sidan — mat, tider eller tjänster. Samma system som Ödsmålsburgaren kör, anpassat för dig.',
-  },
-  {
-    n: 'III',
-    title: 'Jag sköter den',
-    body: 'Domän, drift och ändringar. Behöver något bytas ringer du, så fixar jag det. Du behöver inte kunna något om hemsidor.',
-  },
+  { Icon: ScreenIcon, title: 'Hemsida', text: 'Byggd för ditt företag. Snabb, tydlig och lätt att hitta.' },
+  { Icon: BagIcon, title: 'Beställning', text: 'Kunderna beställer direkt på sidan. Du ser allt på ett ställe.' },
+  { Icon: CalendarIcon, title: 'Bokning', text: 'Kunderna bokar en tid själva. Färre samtal, inga missade tider.' },
 ];
 
 export default function Services() {
   return (
-    <section id="tjanster" className="py-24 sm:py-36 bg-ink-2 border-y border-line" aria-labelledby="tjanster-rubrik">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-10">
-        <p className="label reveal mb-6">Vad jag bygger</p>
-        <h2 id="tjanster-rubrik" className="reveal display text-paper text-[clamp(2.5rem,7vw,6rem)] max-w-3xl">
-          Allt ditt företag behöver på nätet.
-        </h2>
-
-        <div className="mt-16 sm:mt-24 grid gap-px bg-line border border-line md:grid-cols-3">
-          {items.map((it, i) => (
-            <div key={it.n} className="reveal bg-ink-2 p-8 sm:p-10" style={{ transitionDelay: `${i * 0.12}s` }}>
-              <span className="display text-[3.5rem] text-dim">{it.n}</span>
-              <h3 className="mt-8 display text-paper text-[2rem]">{it.title}</h3>
-              <p className="mt-4 text-mute">{it.body}</p>
+    <section id="tjanster" className="py-20 sm:py-[140px] text-center scroll-mt-16" aria-labelledby="tjanster-rubrik">
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-12">
+        <div className="reveal">
+          <p className="eyebrow">Tjänster</p>
+          <h2 id="tjanster-rubrik" className="t-h2 mt-2">Det här bygger jag.</h2>
+        </div>
+        <div className="mt-10 sm:mt-16 grid gap-3 sm:gap-5 md:grid-cols-3">
+          {items.map(({ Icon, title, text }) => (
+            <div key={title} className="reveal bg-mist rounded-lg px-8 pt-9 pb-10 flex flex-col items-center">
+              <Icon />
+              <h3 className="t-h3 mt-7">{title}</h3>
+              <p className="mt-2.5 text-fg-2 max-w-[280px]">{text}</p>
             </div>
           ))}
         </div>

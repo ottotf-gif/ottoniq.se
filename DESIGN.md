@@ -1,101 +1,129 @@
 # Ottoniq — DESIGN.md
 
-Den här filen styr hela ottoniq.se. Varje ändring på sajten ska följa den. Ändrar du riktning: ändra här först.
+> Samma innehåll som designskillen `ottoniq-design`. Ändrar du här: ändra skillen också.
 
-## 1. Syfte
+Ottoniq säljer **hemsidor som syns** — och att det är **enkelt** för kunden och **stilrent** för deras kunder. Varje sida du bygger är ett bevis på det. Tänk Apple: få saker, mycket luft, varje skärm har en uppgift.
 
-Sajten har två jobb:
+Läs hela filen innan du börjar. Gå igenom checklistan (§9) innan du säger att något är klart.
 
-1. **Säljverktyg på plats.** Otto visar den på iPad/mobil när han knackar dörr. Den ska kännas som en trailer, inte som en broschyr.
-2. **Landningssida för nyfikna.** Folk som klickar "byggd av Ottoniq" på odsmalsburgaren.se eller bestall.odsmalsburgaren.se ska direkt förstå: det här är killen som byggde det, och han går att ringa.
+## 1. Två lägen
 
-Ett enda mål per besök: **besökaren ringer 070-422 38 87.**
-
-## 2. Hårda regler
-
-- **Inga priser.** Inte i text, FAQ, meta-taggar, strukturerad data eller chattbot. Pris tas i samtalet.
-- **Inga formulär.** Inget kontaktformulär, ingen chattbot, ingen demoförfrågan. Bara telefonnummer och "Ring".
-- **Ingen e-post synlig** på sajten (förutom integritetspolicyn om den behövs juridiskt).
-- **Bara riktiga saker.** Inga påhittade siffror, recensioner eller kunder. Allt som visas är live och går att klicka på.
-- **Svenska överallt.** Skriv som Otto pratar: korta meningar, raka ord, ingen byråsvenska ("vi levererar skräddarsydda digitala lösningar" = förbjudet).
-
-## 3. Känsla: cinematisk
-
-Tänk filmtrailer i mörk salong. Svart duk, starkt ljus på det som spelar roll, långsamma rörelser.
-
-- **Mörker som bas**, ljus som fokus. Varje sektion har en sak som "lyser".
-- **Stor typografi** som titlar i en film. Få ord per rad.
-- **Scener, inte sektioner.** Varje projekt är en scen med nummer (01, 02) som filmkapitel.
-- **Långsam rörelse.** Saker glider in, aldrig studsar. Inga snurrande ikoner.
-- **Filmkorn** över hela sidan, svagt. Vinjett i kanterna på bilder.
-
-## 4. Färg
-
-| Token | Värde | Används till |
+| | ottoniq.se | Kundsida / demo |
 |---|---|---|
-| `ink` | `#07080A` | Bakgrund, "salongen" |
-| `ink-2` | `#0E0F12` | Upphöjda ytor, kort |
-| `line` | `#1E2026` | Hårlinjer, ramar |
-| `paper` | `#F2EFE8` | Huvudtext, rubriker (varm vit, som projektorljus) |
-| `mute` | `#9A988F` | Brödtext |
-| `dim` | `#5E5D57` | Etiketter, metadata |
-| `lime` | `#C6F432` | Ottoniq-accent. **Bara** för ring-knappar och "live"-markeringar. Aldrig dekoration. |
+| Bakgrund | Ljus (vitt + varmgrått) | Kundens bilder bär sidan — oftast helskärmsfoto i hero |
+| Färg | Havsblått (`--sea`) som enda detalj. Guld bara i loggan. | En accent från kundens logga/varumärke, max |
+| Typ | Inter | Inter för text + valfri display-serif om branschen tål det (snickeri, båt, restaurang) |
+| Fokus | Vad Otto gör + portföljen | Vad kunden gör + hur man når dem |
 
-Regel: på en skärm ska lime förekomma högst två gånger. Det är ringknappen som ska synas.
+## 2. Grundprinciper
 
-## 5. Typografi
+1. **En sak per skärm.** Om en sektion har två budskap: dela den.
+2. **Bilden först, texten sen.** Visa arbetet i stället för att beskriva det.
+3. **Kort text.** Rubrik max 6 ord. Brödtext max 2 meningar per stycke.
+4. **Lugn.** Inget rör sig utan anledning. Inget blinkar.
+5. **Ärlighet.** Bara riktiga kunder, riktiga bilder, riktiga uppgifter. Demos märks "Koncept".
 
-- **Display:** *Instrument Serif* (Google Fonts). Rubriker, stora citat, siffror. Kursiv för betoning av ett ord.
-- **Text/UI:** *Instrument Sans*. Brödtext, knappar, etiketter.
+## 3. Tokens — ottoniq.se
 
-| Stil | Storlek | Övrigt |
-|---|---|---|
-| Hero | `clamp(3.25rem, 11vw, 10rem)` | Serif, line-height 0.92, tracking -0.03em |
-| Scenrubrik | `clamp(2.5rem, 7vw, 6rem)` | Serif, line-height 0.95 |
-| Underrubrik | `clamp(1.5rem, 3vw, 2.25rem)` | Serif |
-| Bröd | 18px (17px mobil) | Sans, line-height 1.6, färg `mute`, max ~60 tecken/rad |
-| Etikett | 12px | Sans, versaler, letter-spacing 0.18em, färg `dim` |
+```
+--bg:        #FFFFFF   huvudbakgrund
+--bg-alt:    #F5F5F7   varannan sektion, kort
+--ink:       #1D1D1F   rubriker, knappar
+--ink-2:     #6E6E73   brödtext
+--ink-3:     #86868B   etiketter, metadata
+--line:      #D2D2D7   hårlinjer
+--sea:       #1B3A4E   havsblått — knappar, etiketter, länkar, avslutande band
+--sea-2:     #142C3C   sidfot under det blå bandet
+--gold:      #C9A84C   ENDAST i loggan
+```
 
-## 6. Layout
+Havsblått används på exakt tre sorters ställen: knappar, små etiketter/länkar, och det mörka bandet längst ner ("Ring så pratar vi" + sidfot). Aldrig som bakgrund på kort, aldrig i rubriker, aldrig som gradient.
 
-- Max bredd innehåll: `1280px`, sidmarginal `20px` mobil / `40px` desktop.
-- Projektbilder går **kant till kant** (eller nästan) — de är filmen.
-- Generös luft: minst `py-28` mellan scener på desktop, `py-20` mobil.
-- Mobil först. Ringknappen ska alltid vara nåbar med tummen (fast knapp i botten på mobil).
+Radier: knappar och kort **8px**. Bilder i kort **6px**. Aldrig piller (9999px) utom på små taggar.
+Skuggor: inga. Separera med bakgrundsfärg (`--bg` / `--bg-alt`) eller en hårlinje.
+
+## 4. Typografi
+
+Inter (variabel). Ladda via `@fontsource-variable/inter` eller Google Fonts.
+
+| Stil | Storlek | Vikt | Övrigt |
+|---|---|---|---|
+| Hero | `clamp(3rem, 8vw, 6.5rem)` | 600 | tracking -0.035em, line-height 1.02 |
+| H2 | `clamp(2.25rem, 5vw, 4rem)` | 600 | tracking -0.03em, line-height 1.05 |
+| H3 | 24–28px | 600 | tracking -0.02em |
+| Ingress | 21–24px | 400 | färg `--ink-2`, line-height 1.4 |
+| Bröd | 17px | 400 | `--ink-2`, line-height 1.5 |
+| Etikett | 14px | 500 | `--ink-3`, ingen versal-spärrning på ottoniq.se |
+
+Kundsidor får använda versaler med spärrning (0.18em) i etiketter — det passar fotobaserade hero-sektioner (se Demo 1–3).
+
+## 5. Layout
+
+- Innehållsbredd 1120px, sidmarginal 24px mobil / 48px desktop.
+- Luft mellan sektioner: 120–160px desktop, 80px mobil.
+- Rubriker centrerade i sektioner som presenterar (vad jag gör, så syns du). Vänsterställt i portfölj och hero.
+- Mobil först. Ring-knappen alltid inom tumavstånd.
+
+## 6. Komponenter
+
+**Primärknapp:** `--sea` bakgrund, vit text (på blått band: vit knapp, blå text), 8px radie, 14px 22px padding, 16px/500. Hover: opacitet 0.85.
+**Sekundär:** textlänk i `--ink` med pil `→` eller `↓`. Ingen ram.
+**Portföljkort:** `--bg-alt`, 8px radie, padding 32px. Etikett överst (`Hemsida · Live`, `Beställning · Live`, `Koncept · Bygg`), rubrik, en mening, skärmdump längst ner som går ut mot kortets kant. Korten ligger i en horisontell rad med `scroll-snap-type: x mandatory`, nästa kort syns till hälften. Pilknappar (cirkel 40px, hårlinje) uppe till höger på desktop; svep på mobil.
+**Portfölj: live och koncept separat.** Riktiga kunder i en egen sektion ("Portfölj · Live", dragbara kort). Demos i en egen sektion ("Koncept", rutnät med tre kort, tydligt märkta "Inga riktiga företag"). Blanda aldrig.
+**Tjänsteruta:** `--bg` på `--bg-alt`-sektion (eller tvärtom), 8px radie, ikon i linjestil 28px, rubrik, en mening.
+**Telefonram:** svart ram 36px radie, skärmdump inuti. Enda stället där stor radie är ok — det är en telefon.
 
 ## 7. Rörelse
 
-- Easing: `cubic-bezier(0.22, 1, 0.36, 1)` överallt.
-- **Öppning:** letterbox — två svarta band dras undan uppåt/nedåt när sidan laddar (900 ms), sen tonar titeln in rad för rad.
-- **Scroll:** element tonas in och glider 24px uppåt (`.reveal`). Projektbilder skalar från 0.92 → 1 medan de scrollas in.
-- **Hover:** bilder zoomar max 2 %. Länkar får understrykning som ritas.
-- `prefers-reduced-motion`: allt rörligt stängs av, innehållet visas direkt.
+- Tona in + 16px uppåt vid scroll, 700ms, `cubic-bezier(0.22, 1, 0.36, 1)`. En gång per element.
+- Kort i portföljen snäpper. Inga karuseller som går av sig själva.
+- `prefers-reduced-motion`: allt av.
 
-## 8. Komponenter
+## 8. Förbjudet (AI-slop)
 
-- **Ringknapp (primär):** lime bakgrund, svart text, telefonikon, numret utskrivet. Finns i: hero, nav, efter varje scen, slutscen, fast mobilknapp.
-- **Etikett-rad:** `01 — Ödsmålsburgaren · 2026 · Live` med en liten pulserande lime-prick vid "Live".
-- **Logga:** `public/logo-ljus.png` (ljus version av `logo.png` för mörk bakgrund — guld behålls). Originalet `logo.png` används som favicon.
-- **Telefonram:** för bestall-sidan. Mörk ram med rundade hörn och en skärmdump (`public/bestall-mobil.webp`) som scrollar sakta upp och ner. Visas på alla skärmar. Uppdatera skärmdumpen när beställningssidan ändras.
-- **Slutscen ("eftertexter"):** hela skärmen, stort serif-nummer som går att trycka på.
+- Gradienter som dekoration, glow, neonskuggor, glassmorphism
+- Blinkande eller pulserande prickar, "live"-animationer
+- Pillerknappar och kraftigt rundade kort (>12px)
+- Emojis i UI-text
+- Påhittade siffror, recensioner, kundlogotyper eller "500+ nöjda kunder"
+- Byråsvenska: "skräddarsydda lösningar", "digital närvaro", "vi brinner för", "ta ditt företag till nästa nivå"
+- Ikon + rubrik + text i rutnät med 6+ rutor
+- Stockfoton med folk som pekar på skärmar
+- Fler än en accentfärg
+- Priser på ottoniq.se (pris tas i samtalet)
+- Kontaktformulär på ottoniq.se (bara telefon)
 
-## 9. Sidstruktur (startsidan)
+## 9. Checklista innan publicering
 
-1. **Öppning** — letterbox, rubrik, en mening om vem Otto är, ringknapp. Kommer besökaren från Ödsmålsburgaren anpassas öppningen (lugnt och proffsigt — en rad, inte en ny sida):
-   - `?utm_source=odsmalsburgaren&utm_medium=hemsida` → "Välkommen från Ödsmålsburgaren — det är jag som har byggt deras hemsida." Länken under pekar på scen 01.
-   - `?utm_source=odsmalsburgaren&utm_medium=bestallning` → samma rad men "beställningssystem", länken pekar på `#bestallning`.
-   - Utan UTM men med referrer från odsmalsburgaren.se / bestall.odsmalsburgaren.se gäller samma sak.
-2. **Live-remsa** — rullande rad med de sajter som är live just nu.
-3. **Scen 01: Ödsmålsburgaren** — hemsidan + beställningssystemet (bestall.odsmalsburgaren.se).
-4. **Scen 02: Maltes Stig.**
-5. **Vad jag bygger** — tre saker: hemsida, beställning online, skötsel efteråt.
-6. **Så går det till** — fyra steg, ultrakort.
-7. **Om Otto** — bild från skärgården, lokal och nåbar.
-8. **Eftertexter** — "Ring mig." + numret, stort.
+- [ ] Varje sektion har en uppgift — kan du säga den i en mening?
+- [ ] Rubriker ≤ 6 ord, inga förbjudna fraser
+- [ ] ottoniq.se: bara havsblått + guld i loggan / kundsida: bara en accent
+- [ ] Live-projekt och koncept ligger i olika sektioner
+- [ ] Inga platshållare ([Rubrik], [Företagsnamn]) syns i något som visas
+- [ ] Inga radier > 12px utom telefonram
+- [ ] Inget rör sig av sig självt, inget blinkar
+- [ ] Alla bilder är riktiga eller märkta "Koncept"
+- [ ] Telefonnumret syns utan att scrolla på mobil
+- [ ] Testat på 390px bredd och 1440px bredd
+- [ ] Title + meta description innehåller ort och tjänst
+- [ ] Lighthouse: prestanda > 90 i mobil
 
-## 10. Copy-principer
+## 10. Copy
 
-- Rubriker: max 6 ord.
-- Sälj med det kunden får, inte med teknik. "Kunderna beställer i mobilen" > "React + Supabase".
-- Varje scen slutar med en uppmaning att ringa.
-- Nämn alltid Stenungsund/Bohuslän — det är både säljargument och SEO.
+Skriv som Otto pratar: du-tilltal, korta meningar, konkreta ord.
+
+Bra: "Kunderna beställer i mobilen." "Jag sköter resten." "Du ser sidan innan du bestämmer dig."
+Dåligt: "Vi erbjuder en omfattande lösning för er digitala närvaro."
+
+## 11. ottoniq.se — sidstruktur (V2)
+
+1. **Hero** — "Hemsidor som syns." + ingress + Ring / Se portföljen. Besökare från Ödsmålsburgaren (UTM `utm_source=odsmalsburgaren`, `utm_medium=hemsida|bestallning`, eller referrer) får en grå textrad överst: "Hej från Ödsmålsburgaren…" / "Hoppas burgaren smakar…".
+2. **Portfölj · Live** — dragbara kort: Ödsmålsburgaren (hemsida), Ödsmålsburgaren (beställning, telefonram), Maltes Stig.
+3. **Koncept** — tre demos i rutnät (ottoniq-demo1–3.bolt.host).
+4. **Tjänster** — Hemsida · Beställning · Bokning.
+5. **Så syns du** — Google, kartan, mobilen, snabbhet.
+6. **Enkelt för dig** — tre steg.
+7. **Om** — en rad + liten bild.
+8. **Ring så pratar vi** — havsblått band, sen sidfot i `--sea-2`.
+
+Inga priser, inga formulär, ingen e-post synlig. Bara telefon.
