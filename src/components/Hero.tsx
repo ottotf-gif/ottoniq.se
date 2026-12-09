@@ -2,20 +2,43 @@ import { useEffect, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import CallButton from './CallButton';
 
-// Besökare som klickat sig hit från någon av Ödsmålsburgarens sajter.
-function cameFromOdsmal() {
-  if (typeof window === 'undefined') return false;
+// Besökare från Ödsmålsburgaren (DESIGN.md §9). Länkarna där är UTM-taggade:
+//   hemsidan:   ?utm_source=odsmalsburgaren&utm_medium=hemsida
+//   beställning: ?utm_source=odsmalsburgaren&utm_medium=bestallning
+type Origin = null | 'hemsida' | 'bestallning';
+
+function getOrigin(): Origin {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  const source = params.get('utm_source')?.toLowerCase();
+  const medium = params.get('utm_medium')?.toLowerCase();
   const ref = document.referrer.toLowerCase();
-  const param = new URLSearchParams(window.location.search).get('fran');
-  return ref.includes('odsmalsburgaren') || param === 'odsmal';
+
+  if (source === 'odsmalsburgaren') return medium === 'bestallning' ? 'bestallning' : 'hemsida';
+  if (ref.includes('bestall.odsmalsburgaren')) return 'bestallning';
+  if (ref.includes('odsmalsburgaren')) return 'hemsida';
+  return null;
 }
+
+const greeting = {
+  hemsida: {
+    pill: 'Välkommen från Ödsmålsburgaren — det är jag som har byggt deras hemsida.',
+    cta: 'Se hur den är byggd',
+    target: '#scen-01',
+  },
+  bestallning: {
+    pill: 'Välkommen från Ödsmålsburgaren — det är jag som har byggt deras beställningssystem.',
+    cta: 'Se hur beställningen är byggd',
+    target: '#bestallning',
+  },
+} as const;
 
 export default function Hero() {
   const [open, setOpen] = useState(false);
-  const [fromOdsmal, setFromOdsmal] = useState(false);
+  const [origin, setOrigin] = useState<Origin>(null);
 
   useEffect(() => {
-    setFromOdsmal(cameFromOdsmal());
+    setOrigin(getOrigin());
     const t = requestAnimationFrame(() => setOpen(true));
     return () => cancelAnimationFrame(t);
   }, []);
@@ -33,11 +56,11 @@ export default function Hero() {
       </div>
 
       <div className="relative max-w-[1280px] mx-auto w-full px-5 sm:px-10 pb-14 sm:pb-20 pt-32">
-        {fromOdsmal && (
+        {origin && (
           <div className="title-line mb-8" style={{ transitionDelay: '0.9s' }}>
             <p className="inline-flex items-center gap-3 text-[15px] text-paper border border-line rounded-full px-4 py-2">
               <span className="live-dot shrink-0" aria-hidden="true" />
-              Kom du från Ödsmålsburgaren? Det är jag som har byggt den.
+              {greeting[origin].pill}
             </p>
           </div>
         )}
@@ -64,8 +87,11 @@ export default function Hero() {
           </p>
           <div className="title-line flex flex-wrap items-center gap-5" style={{ transitionDelay: '1.35s' }}>
             <CallButton label="Ring" />
-            <a href="#scen-01" className="inline-flex items-center gap-2 text-[15px] text-mute hover:text-paper transition-colors">
-              Se vad jag byggt <ArrowDown className="w-4 h-4" aria-hidden="true" />
+            <a
+              href={origin ? greeting[origin].target : '#scen-01'}
+              className="inline-flex items-center gap-2 text-[15px] text-mute hover:text-paper transition-colors"
+            >
+              {origin ? greeting[origin].cta : 'Se vad jag byggt'} <ArrowDown className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>

@@ -80,7 +80,10 @@ Regel: på en skärm ska lime förekomma högst två gånger. Det är ringknappe
 
 ## 9. Sidstruktur (startsidan)
 
-1. **Öppning** — letterbox, rubrik, en mening om vem Otto är, ringknapp. Kommer besökaren från Ödsmålsburgaren visas en rad: "Kom du från Ödsmålsburgaren? Det är jag som byggt den."
+1. **Öppning** — letterbox, rubrik, en mening om vem Otto är, ringknapp. Kommer besökaren från Ödsmålsburgaren anpassas öppningen (lugnt och proffsigt — en rad, inte en ny sida):
+   - `?utm_source=odsmalsburgaren&utm_medium=hemsida` → "Välkommen från Ödsmålsburgaren — det är jag som har byggt deras hemsida." Länken under pekar på scen 01.
+   - `?utm_source=odsmalsburgaren&utm_medium=bestallning` → samma rad men "beställningssystem", länken pekar på `#bestallning`.
+   - Utan UTM men med referrer från odsmalsburgaren.se / bestall.odsmalsburgaren.se gäller samma sak.
 2. **Live-remsa** — rullande rad med de sajter som är live just nu.
 3. **Scen 01: Ödsmålsburgaren** — hemsidan + beställningssystemet (bestall.odsmalsburgaren.se).
 4. **Scen 02: Maltes Stig.**
